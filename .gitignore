@@ -1,0 +1,16 @@
+# Your private settings - never commit these
+config.js
+
+# Node / test tooling
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+test-results-*.png

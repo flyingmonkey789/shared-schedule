@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: No private data in the repo
+        run: |
+          if git grep -nE "AKfycb[A-Za-z0-9_-]{20,}|script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}" -- . ':!tests/' ; then
+            echo "A real Apps Script URL appears to be committed."; exit 1
+          fi
+          if git ls-files --error-unmatch config.js 2>/dev/null; then
+            echo "config.js must not be committed."; exit 1
+          fi
+      - run: npm run check
+      - run: npm test
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

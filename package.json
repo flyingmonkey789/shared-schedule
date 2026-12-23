@@ -1,0 +1,16 @@
+{
+  "name": "shared-schedule",
+  "version": "1.0.0",
+  "description": "A phone-friendly shared busy-times list backed by a Google Sheet. No login, no build step.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/lib.test.js tests/code-gs.test.js",
+    "test:e2e": "node tests/e2e.mjs",
+    "check": "node --check src/lib.js && node --check src/app.js && node --check config.example.js && node -e \"new (require('vm').Script)(require('fs').readFileSync('apps-script/Code.gs','utf8'))\"",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
